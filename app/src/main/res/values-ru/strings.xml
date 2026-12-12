@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="steps_header">Шаги за сегодня</string>
+    <string name="steps_details_format"> • %.2f км • %d ккал</string>
+    <string name="steps_sensor_not_found">" • Счетчик шагов не найден."</string>
+    <string name="bpm_unit">УД/МИН</string>
+    <string name="pulse_status_idle">Нажмите \"Измерить\" и прижмите палец к датчику.</string>
+    <string name="pulse_status_starting">Калибровка сенсора...</string>
+    <string name="pulse_status_service_error">Ошибка: \"PulseMeasure\" Не найден.</string>
+    <string name="btn_measure_start">Измерить сердцебиение</string>
+    <string name="btn_measure_stop">Остановить</string>
+    <string name="history_title">История измерения</string>
+    <string name="history_empty">Замеров пока нет</string>
+    <string name="history_bpm_format">%1$d BPM</string>
+    <string name="toast_grant_sensor_permission">Разрешите доступ к нательным датчикам.</string>
+    <string name="pulse_notif_channel">Измерение пульса...</string>
+    <string name="pulse_notif_title">OpenHealth • Measuring Heart Rate</string>
+    <string name="pulse_status_sensor_not_found">Пульсометр не найден.</string>
+    <string name="pulse_status_timeout">Замер окончен.</string>
+    <string name="pulse_status_press_firmly">Плотнее прижмите палец.</string>
+    <string name="pulse_status_stabilizing">Стабилизация сигнала...</string>
+    <string name="pulse_status_measuring_progress">Измерение (%1$d/%2$d)…</string>
+    <string name="tab_steps">Шаги</string>
+    <string name="tab_pulse">Пульс</string>
+    <string name="steps_goal_progress">Выполнение цели: %1$d%% (%2$d шагов)</string>
+    <string name="steps_hourly_history_title">Активность за день по часам</string>
+    <string name="steps_hourly_empty">Сегодня шаги ещё не зафиксированы</string>
+    <string name="steps_item_format">%1$d шагов</string>
+    <string name="pulse_stat_min">Мин. пульс</string>
+    <string name="pulse_stat_avg">Средний</string>
+    <string name="pulse_stat_max">Макс. пульс</string>
+</resources>

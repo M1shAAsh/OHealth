@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name" translatable="false">OHealth</string>
+    <string name="header_title" translatable="false">OpenHealth</string>
+    <string name="steps_header">Steps Today:</string>
+    <string name="steps_details_format"> • %.2f km • %d kcal</string>
+    <string name="steps_sensor_not_found">" • Step counter not found."</string>
+    <string name="bpm_unit"> BPM</string>
+    <string name="pulse_status_idle">Tap Measure and place finger on sensor</string>
+    <string name="pulse_status_starting">Calibrating sensor…</string>
+    <string name="pulse_status_service_error">Error: PulseMeasureService not found in manifest</string>
+    <string name="btn_measure_start">Measure Heart Rate</string>
+    <string name="btn_measure_stop">Stop</string>
+    <string name="history_title">Measurement History</string>
+    <string name="history_empty">No measurements yet</string>
+    <string name="history_bpm_format">%1$d BPM</string>
+    <string name="toast_grant_sensor_permission">Please grant access to body sensors.</string>
+    <string name="pulse_notif_channel">Heart Rate Measurement…</string>
+    <string name="pulse_notif_title">OpenHealth • Measuring Heart Rate</string>
+    <string name="pulse_status_sensor_not_found">Heart rate sensor not found.</string>
+    <string name="pulse_status_timeout">Measurement stopped.</string>
+    <string name="pulse_status_press_firmly">Press your finger more firmly on the sensor</string>
+    <string name="pulse_status_stabilizing">Stabilizing signal…</string>
+    <string name="pulse_status_measuring_progress">Measuring (%1$d/%2$d)…</string>
+    <string name="tab_steps">Steps</string>
+    <string name="tab_pulse">Heart Rate</string>
+    <string name="steps_goal_progress">Goal progress: %1$d%% (%2$d steps)</string>
+    <string name="steps_hourly_history_title">Today Hourly Activity</string>
+    <string name="steps_hourly_empty">No steps recorded today yet</string>
+    <string name="steps_item_format">%1$d steps</string>
+    <string name="pulse_stat_min">Min BPM</string>
+    <string name="pulse_stat_avg">Avg BPM</string>
+    <string name="pulse_stat_max">Max BPM</string>
+</resources>
