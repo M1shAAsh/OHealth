@@ -14,13 +14,6 @@ data class PulseRecord(
     val zoneLabel: String
 )
 
-data class PulseStats(
-    val count: Int,
-    val minBpm: Int,
-    val avgBpm: Int,
-    val maxBpm: Int
-)
-
 object PulseStorage {
     private const val FILE_NAME = "pulse_history.json"
 
@@ -39,11 +32,11 @@ object PulseStorage {
         val trimmed = list.take(100)
 
         val arr = JSONArray()
-        for (item in trimmed) {
+        for ((bpm1, timestamp, zoneLabel) in trimmed) {
             arr.put(JSONObject().apply {
-                put("bpm", item.bpm)
-                put("timestamp", item.timestamp)
-                put("zone", item.zoneLabel)
+                put("bpm", bpm1)
+                put("timestamp", timestamp)
+                put("zone", zoneLabel)
             })
         }
         File(context.filesDir, FILE_NAME).writeText(arr.toString())
@@ -69,18 +62,6 @@ object PulseStorage {
         } catch (_: Exception) {
             emptyList()
         }
-    }
-
-    fun getStats(context: Context): PulseStats {
-        val list = loadHistory(context)
-        if (list.isEmpty()) return PulseStats(0, 0, 0, 0)
-        val bpms = list.map { it.bpm }
-        return PulseStats(
-            count = bpms.size,
-            minBpm = bpms.minOrNull() ?: 0,
-            avgBpm = bpms.average().toInt(),
-            maxBpm = bpms.maxOrNull() ?: 0
-        )
     }
 
     fun formatTime(timestamp: Long): String {

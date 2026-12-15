@@ -9,6 +9,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import androidx.core.content.edit
 
 data class DailyStepsRecord(
     val date: String,
@@ -34,7 +35,6 @@ object StepTracker {
 
     private const val HISTORY_FILE = "steps_history.json"
     private const val HOURLY_FILE = "steps_hourly.json"
-    const val DAILY_GOAL = 6000
 
     private fun getTodayDateStr(): String {
         return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
@@ -54,14 +54,14 @@ object StepTracker {
 
         if (savedDate != today || baseline < 0) {
             baseline = rawSensorSteps
-            prefs.edit()
-                .putString(KEY_DATE, today)
-                .putInt(KEY_BASELINE, baseline)
-                .putInt(KEY_LAST_SENSOR_VAL, rawSensorSteps)
-                .putInt(KEY_TODAY_STEPS, 0)
-                .putInt(KEY_LAST_HOUR, currentHour)
-                .putInt(KEY_LAST_HOUR_STEPS_SNAPSHOT, 0)
-                .apply()
+            prefs.edit {
+                putString(KEY_DATE, today)
+                    .putInt(KEY_BASELINE, baseline)
+                    .putInt(KEY_LAST_SENSOR_VAL, rawSensorSteps)
+                    .putInt(KEY_TODAY_STEPS, 0)
+                    .putInt(KEY_LAST_HOUR, currentHour)
+                    .putInt(KEY_LAST_HOUR_STEPS_SNAPSHOT, 0)
+            }
             saveDailyHistory(context, today, 0)
             resetHourlyHistory(context, today)
             broadcastStepsToOverlay(context, 0)
@@ -77,12 +77,12 @@ object StepTracker {
         val todaySteps = (rawSensorSteps - baseline).coerceAtLeast(0)
         val deltaSteps = (todaySteps - prevTodaySteps).coerceAtLeast(0)
 
-        prefs.edit()
-            .putInt(KEY_BASELINE, baseline)
-            .putInt(KEY_LAST_SENSOR_VAL, rawSensorSteps)
-            .putInt(KEY_TODAY_STEPS, todaySteps)
-            .putInt(KEY_LAST_HOUR, currentHour)
-            .apply()
+        prefs.edit {
+            putInt(KEY_BASELINE, baseline)
+                .putInt(KEY_LAST_SENSOR_VAL, rawSensorSteps)
+                .putInt(KEY_TODAY_STEPS, todaySteps)
+                .putInt(KEY_LAST_HOUR, currentHour)
+        }
 
         saveDailyHistory(context, today, todaySteps)
         if (deltaSteps > 0) {

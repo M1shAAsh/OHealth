@@ -51,9 +51,6 @@ class MainActivity : Activity(), SensorEventListener {
     private lateinit var bpmTextView: TextView
     private lateinit var statusTextView: TextView
     private lateinit var actionButton: Button
-    private lateinit var statMinView: TextView
-    private lateinit var statAvgView: TextView
-    private lateinit var statMaxView: TextView
     private lateinit var historyContainer: LinearLayout
 
     private var pulseAnimator: ObjectAnimator? = null
@@ -326,51 +323,6 @@ class MainActivity : Activity(), SensorEventListener {
         measureCard.addView(statusTextView)
         measureCard.addView(actionButton)
 
-        // Карточка статистики (Мин / Сред / Макс)
-        val statsRow = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setBackgroundColor("#1E221D".toColorInt())
-            setPadding((10 * density).toInt(), (12 * density).toInt(), (10 * density).toInt(), (12 * density).toInt())
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply {
-                bottomMargin = (12 * density).toInt()
-            }
-        }
-
-        fun createStatColumn(labelResId: Int): Pair<LinearLayout, TextView> {
-            val col = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-            }
-            val valView = TextView(this).apply {
-                text = "--"
-                textSize = 20f
-                setTextColor(Color.WHITE)
-                setTypeface(null, Typeface.BOLD)
-            }
-            val lblView = TextView(this).apply {
-                text = getString(labelResId)
-                textSize = 12f
-                setTextColor("#99FFFFFF".toColorInt())
-            }
-            col.addView(valView)
-            col.addView(lblView)
-            return col to valView
-        }
-
-        val (minCol, minVal) = createStatColumn(R.string.pulse_stat_min)
-        val (avgCol, avgVal) = createStatColumn(R.string.pulse_stat_avg)
-        val (maxCol, maxVal) = createStatColumn(R.string.pulse_stat_max)
-        statMinView = minVal
-        statAvgView = avgVal
-        statMaxView = maxVal
-
-        statsRow.addView(minCol)
-        statsRow.addView(avgCol)
-        statsRow.addView(maxCol)
 
         val historyTitle = TextView(this).apply {
             text = getString(R.string.history_title)
@@ -393,7 +345,6 @@ class MainActivity : Activity(), SensorEventListener {
         pulseScroll.addView(historyContainer)
 
         pulseTabContainer.addView(measureCard)
-        pulseTabContainer.addView(statsRow)
         pulseTabContainer.addView(historyTitle)
         pulseTabContainer.addView(pulseScroll)
 
@@ -498,7 +449,7 @@ class MainActivity : Activity(), SensorEventListener {
             return
         }
 
-        for ((hourLabel, stepDelta) in hourlyList) {
+        for ((_, hourLabel, stepDelta) in hourlyList) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 setBackgroundColor("#1A1D19".toColorInt())
@@ -514,16 +465,16 @@ class MainActivity : Activity(), SensorEventListener {
             }
 
             val timeView = TextView(this).apply {
-                text = hourLabel.toString()
+                text = hourLabel
                 textSize = 15f
                 setTextColor(Color.WHITE)
                 setTypeface(null, Typeface.BOLD)
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                layoutParams =
+                    LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
 
-            val safeSteps = (stepDelta as? Number)?.toInt() ?: stepDelta.toString().toIntOrNull() ?: 0
             val countView = TextView(this).apply {
-                text = getString(R.string.steps_item_format, safeSteps)
+                text = getString(R.string.steps_item_format, stepDelta)
                 textSize = 15f
                 setTextColor("#FF81C784".toColorInt())
                 setTypeface(null, Typeface.BOLD)
@@ -613,17 +564,6 @@ class MainActivity : Activity(), SensorEventListener {
 
     private fun renderPulseSection() {
         val records = PulseStorage.loadHistory(this)
-        val stats = PulseStorage.getStats(this)
-
-        if (stats.count > 0) {
-            statMinView.text = stats.minBpm.toString()
-            statAvgView.text = stats.avgBpm.toString()
-            statMaxView.text = stats.maxBpm.toString()
-        } else {
-            statMinView.text = "--"
-            statAvgView.text = "--"
-            statMaxView.text = "--"
-        }
 
         historyContainer.removeAllViews()
         val density = resources.displayMetrics.density

@@ -18,7 +18,6 @@
     <string name="pulse_notif_title">OpenHealth • Measuring Heart Rate</string>
     <string name="pulse_status_sensor_not_found">Heart rate sensor not found.</string>
     <string name="pulse_status_timeout">Measurement stopped.</string>
-    <string name="pulse_status_press_firmly">Press your finger more firmly on the sensor</string>
     <string name="pulse_status_stabilizing">Stabilizing signal…</string>
     <string name="pulse_status_measuring_progress">Measuring (%1$d/%2$d)…</string>
     <string name="tab_steps">Steps</string>
@@ -26,8 +25,5 @@
     <string name="steps_goal_progress">Goal progress: %1$d%% (%2$d steps)</string>
     <string name="steps_hourly_history_title">Today Hourly Activity</string>
     <string name="steps_hourly_empty">No steps recorded today yet</string>
-    <string name="steps_item_format">%1$d steps</string>
-    <string name="pulse_stat_min">Min BPM</string>
-    <string name="pulse_stat_avg">Avg BPM</string>
-    <string name="pulse_stat_max">Max BPM</string>
+    <string name="steps_item_format">%1$d</string>
 </resources>

@@ -132,7 +132,7 @@ class PulseMeasure : Service(), SensorEventListener {
                 if (noContact) {
                     validSamples.clear()
                     warmupSamplesCount = 0
-                    broadcastState(0, getString(R.string.pulse_status_press_firmly), isMeasuring = true, isDone = false)
+                    broadcastState(0, getString(R.string.pulse_status_starting), isMeasuring = true, isDone = false)
                     return
                 }
 
