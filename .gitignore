@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+script.js
+styles.css
+index.html
